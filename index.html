@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Deliverance</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deliverance">
+<meta name="theme-color" content="#160c22">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0614;overscroll-behavior:none;touch-action:none;position:fixed;inset:0}
+#c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated;touch-action:none}
+#f{position:fixed;inset:0;background:rgba(10,5,20,.8);display:grid;place-items:center;font:16px/1.4 system-ui,sans-serif;color:#fff4d0;padding:12px;touch-action:auto}
+#f[hidden]{display:none}
+#f div{width:min(560px,100%);background:#241c52;border:3px solid #f0b83c;padding:14px 16px}
+#f h2{margin:0 0 8px;font-size:20px}
+#f textarea{width:100%;height:92px;font:16px monospace;background:#120a24;color:#fff4d0;border:2px solid #58489a;padding:8px;-webkit-user-select:text;user-select:text;resize:none}
+#f p{margin:8px 0}
+#f button{font:600 16px system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid #ffd860;background:#2c9a8a;color:#fff4d0;margin-right:8px}
+#f button+button{background:#5a4a60}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Spiel Deliverance"></canvas>
+<div id="f" hidden><div><h2 id="fh">Spielstand</h2><textarea id="ft" spellcheck="false" autocapitalize="off" aria-label="Spielstand als Text"></textarea><p id="fm"></p><button id="fo">Kopieren</button><button id="fz">Schließen</button></div></div>
+<script>window.PAKETE=[{"n":"daten0.dat","v":"6841a64410","kern":1},{"n":"daten1.dat","v":"3b4ca1e29b"},{"n":"daten2.dat","v":"8aec6c2606"},{"n":"daten3.dat","v":"4a921e3b75"},{"n":"daten4.dat","v":"0cd8c6b7e4"},{"n":"daten5.dat","v":"ca90808ab7"},{"n":"daten6.dat","v":"f08da4e5b8"},{"n":"daten7.dat","v":"d241a5820e"},{"n":"daten8.dat","v":"3a86c632ea"},{"n":"daten9.dat","v":"3b9cc73753"}]</script>
+<script src="spiel.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
