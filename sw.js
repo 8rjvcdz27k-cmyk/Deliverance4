@@ -1,5 +1,5 @@
 // Legt das Spiel auf dem Handy ab, damit es ohne Internet laeuft. Die Bilder und Toene packt das Spiel selbst aus.
-const NAME="deliverance-c5d64707",L=["./", "index.html", "spiel.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(L.map(u=>new Request(u,{cache:'reload'})));self.skipWaiting()})()));
+const NAME="deliverance-8fbd347c",L=["./", "index.html", "spiel.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"],P={"index.html": "c5c750494234e86e", "spiel.js": "f23003b7831acd3f", "./": "c5c750494234e86e"};
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);for(const u of L){const r=await fetch(new Request(u,{cache:'reload'}));if(!r.ok)throw u;const w=P[u];if(w){const b=await r.clone().arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);if(h!==w)throw 'Falsche Fassung: '+u}await c.put(u,r)}self.skipWaiting()})().catch(async e=>{await caches.delete(NAME);throw e})));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('deliverance-')&&k!==NAME)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||/\.dat/.test(e.request.url))return;e.respondWith((async()=>{const c=await caches.open(NAME);return await c.match(e.request,{ignoreSearch:true})||fetch(e.request)})())});
